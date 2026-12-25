@@ -1,0 +1,7 @@
+node_modules
+dist
+src/assets/fonts
+test-results
+playwright-report
+.env.local
+__pycache__

@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>請款通｜把工地簽單接成請款單</title>
+    <meta
+      name="description"
+      content="給鋼筋續接廠商的請款系統。掃描簽單與地磅單，核對後自動套用合約單價，匯出公司留底聯與客戶請款聯。"
+    />
+    <meta name="theme-color" content="#1d5aa6" />
+    <meta property="og:title" content="請款通｜把工地簽單接成請款單" />
+    <meta property="og:description" content="掃描簽單與地磅單，核對後自動計價，匯出請款單。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_TW" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/src/assets/fonts/display.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到主要內容</a>
+    <div class="field">
+      <nav class="nav wrap" aria-label="主選單">
+        <a class="brand" href="#top"
+          ><img src="/favicon.svg" alt="" width="34" height="34" />請款通</a
+        >
+        <div class="nav-links">
+          <a href="#review">核對</a><a href="#pricing">計價</a><a href="#ledger">帳款</a
+          ><a href="#statement">請款單</a><a href="#faq">常見問題</a>
+        </div>
+        <a class="btn btn-light" href="%VITE_CONTACT_URL%">預約示範</a>
+      </nav>
+      <header class="hero" id="top">
+        <div class="hero-copy wrap">
+          <h1>
+            <span>簽單一疊<i class="comma">，</i></span
+            ><span>接成一份請款單</span>
+          </h1>
+          <div class="hero-side">
+            <p>掃描簽單和地磅單，系統讀出品項、套上合約單價。你核對過，請款單就出來了。</p>
+            <div class="actions">
+              <a class="btn btn-light" href="%VITE_CONTACT_URL%">預約示範</a
+              ><a class="btn btn-line" href="#review">看實際畫面</a>
+            </div>
+          </div>
+        </div>
+        <div
+          class="stage"
+          id="stage"
+          role="group"
+          aria-label="動畫：手寫簽單逐張核對後，品項經過續接器，變成請款單上的一列列金額"
+        >
+          <div class="line" aria-hidden="true">
+            <span class="bar bar-a"><span class="ribs"></span></span><span class="coupler"></span
+            ><span class="bar bar-b"><span class="ribs"></span></span>
+          </div>
+          <div class="tray" aria-hidden="true">
+            <article class="doc slip" data-doc>
+              <header><b>施工驗收單</b><span>NO.10427</span></header>
+              <p>
+                <span>簽收日期 <em>115/11/04</em></span
+                ><span>施工樓層 <em>3F A區柱</em></span>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>號數</th>
+                    <th>品名</th>
+                    <th>尺寸</th>
+                    <th>數量</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-line="1">
+                    <td class="print">#10</td>
+                    <td><i class="sym sym-full"></i></td>
+                    <td>3.6</td>
+                    <td>48</td>
+                  </tr>
+                  <tr data-line="2">
+                    <td class="print">#10</td>
+                    <td><i class="sym sym-half"></i></td>
+                    <td>2.4</td>
+                    <td>36</td>
+                  </tr>
+                  <tr data-line="3">
+                    <td class="print">#8</td>
+                    <td><i class="sym sym-t"></i></td>
+                    <td>1.8</td>
+                    <td>24</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+              <footer>工地簽收 <em>示範工務所</em></footer>
+              <span class="scan"></span><span class="seal">已核對</span>
+            </article>
+            <article class="doc ticket" data-doc>
+              <header><b>地磅單</b><span>115/11/07</span></header>
+              <dl>
+                <div>
+                  <dt>簽單單號</dt>
+                  <dd>10427 10431</dd>
+                </div>
+                <div>
+                  <dt>總重</dt>
+                  <dd>20480 kg</dd>
+                </div>
+                <div>
+                  <dt>空重</dt>
+                  <dd>7940 kg</dd>
+                </div>
+                <div data-line="4">
+                  <dt>淨重</dt>
+                  <dd>12540 kg</dd>
+                </div>
+              </dl>
+              <span class="scan"></span><span class="seal">已核對</span>
+            </article>
+            <article class="doc slip" data-doc>
+              <header><b>施工驗收單</b><span>NO.10431</span></header>
+              <p>
+                <span>簽收日期 <em>115/11/07</em></span
+                ><span>施工樓層 <em>3F B區梁</em></span>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>號數</th>
+                    <th>品名</th>
+                    <th>尺寸</th>
+                    <th>數量</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-line="5">
+                    <td class="print">#8</td>
+                    <td><i class="sym sym-full"></i></td>
+                    <td>4.2</td>
+                    <td>60</td>
+                  </tr>
+                  <tr data-line="6">
+                    <td class="print">#8</td>
+                    <td><i class="sym sym-half"></i></td>
+                    <td>2.8</td>
+                    <td>40</td>
+                  </tr>
+                  <tr data-line="7">
+                    <td class="print">#11</td>
+                    <td><i class="sym sym-full"></i></td>
+                    <td>5.0</td>
+                    <td>18</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+              <footer>工地簽收 <em>示範工務所</em></footer>
+              <span class="scan"></span><span class="seal">已核對</span>
+            </article>
+            <article class="doc slip" data-doc>
+              <header><b>施工驗收單</b><span>NO.10436</span></header>
+              <p>
+                <span>簽收日期 <em>115/11/12</em></span
+                ><span>施工樓層 <em>4F A區柱</em></span>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>號數</th>
+                    <th>品名</th>
+                    <th>尺寸</th>
+                    <th>數量</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-line="8">
+                    <td class="print">#10</td>
+                    <td><i class="sym sym-full"></i></td>
+                    <td>3.6</td>
+                    <td>52</td>
+                  </tr>
+                  <tr data-line="9">
+                    <td class="print">#10</td>
+                    <td><i class="sym sym-t"></i></td>
+                    <td>2.0</td>
+                    <td>20</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+              <footer>工地簽收 <em>示範工務所</em></footer>
+              <span class="scan"></span><span class="seal">已核對</span>
+            </article>
+          </div>
+          <div class="sheet">
+            <div class="sheet-head"><b>請款單</b><span>示範河岸住宅新建工程　115年11月</span></div>
+            <table>
+              <thead>
+                <tr>
+                  <th>項目</th>
+                  <th>數量</th>
+                  <th class="col-price">單價</th>
+                  <th>比率</th>
+                  <th>小計</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-row="1">
+                  <td>鋼筋續接器 #10</td>
+                  <td data-qty>48</td>
+                  <td class="col-price" data-price>160</td>
+                  <td data-ratio>100%</td>
+                  <td data-sum>7,680</td>
+                </tr>
+                <tr data-row="2">
+                  <td>鋼筋續接器 #10-單車牙</td>
+                  <td data-qty>36</td>
+                  <td class="col-price" data-price>160</td>
+                  <td data-ratio>50%</td>
+                  <td data-sum>2,880</td>
+                </tr>
+                <tr data-row="3">
+                  <td>錨錠續接器 #8 T頭</td>
+                  <td data-qty>24</td>
+                  <td class="col-price" data-price>95</td>
+                  <td data-ratio>100%</td>
+                  <td data-sum>2,280</td>
+                </tr>
+                <tr data-row="4">
+                  <td>運費補貼（不足15噸）</td>
+                  <td data-qty>2.46</td>
+                  <td class="col-price" data-price>400</td>
+                  <td data-ratio>100%</td>
+                  <td data-sum>984</td>
+                </tr>
+                <tr data-row="5">
+                  <td>鋼筋續接器 #8</td>
+                  <td data-qty>60</td>
+                  <td class="col-price" data-price>120</td>
+                  <td data-ratio>100%</td>
+                  <td data-sum>7,200</td>
+                </tr>
+                <tr data-row="6">
+                  <td>鋼筋續接器 #8-單車牙</td>
+                  <td data-qty>40</td>
+                  <td class="col-price" data-price>120</td>
+                  <td data-ratio>50%</td>
+                  <td data-sum>2,400</td>
+                </tr>
+                <tr data-row="7">
+                  <td>鋼筋續接器 #11</td>
+                  <td data-qty>18</td>
+                  <td class="col-price" data-price>190</td>
+                  <td data-ratio>100%</td>
+                  <td data-sum>3,420</td>
+                </tr>
+                <tr data-row="8">
+                  <td>鋼筋續接器 #10</td>
+                  <td data-qty>52</td>
+                  <td class="col-price" data-price>160</td>
+                  <td data-ratio>100%</td>
+                  <td data-sum>8,320</td>
+                </tr>
+                <tr data-row="9">
+                  <td>錨錠續接器 #10 T頭</td>
+                  <td data-qty>20</td>
+                  <td class="col-price" data-price>110</td>
+                  <td data-ratio>100%</td>
+                  <td data-sum>2,200</td>
+                </tr>
+              </tbody>
+            </table>
+            <dl class="sums">
+              <div>
+                <dt>本期工程款</dt>
+                <dd data-total="subtotal">37,364</dd>
+              </div>
+              <div>
+                <dt>營業稅</dt>
+                <dd data-total="tax">1,868</dd>
+              </div>
+              <div>
+                <dt>發票金額（含稅）</dt>
+                <dd data-total="total">39,232</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="chips" aria-hidden="true"></div>
+          <button class="motion-toggle" type="button" hidden>暫停動畫</button>
+        </div>
+      </header>
+    </div>
+    <main id="main">
+      <section class="review wrap" id="review">
+        <h2>沒有人按確認，就不會入帳</h2>
+        <p class="lead">
+          手寫字會讀錯，所以每張單都並排原圖和讀到的內容。看一眼，改掉錯的，再按確認。
+        </p>
+        <picture class="shot"
+          ><source
+            media="(max-width: 700px)"
+            srcset="/src/assets/product/review-phone.webp"
+            width="860"
+            height="1800" />
+          <img
+            src="/src/assets/product/review.webp"
+            width="2720"
+            height="1512"
+            loading="lazy"
+            alt="請款通核對畫面：左邊是簽單原圖，右邊是讀到的單號、日期與品項，可直接修改後確認入帳"
+        /></picture>
+        <ul class="checks">
+          <li><b>日期差太多會提醒</b>同一份檔案裡，簽收日期相差超過 60 天的單會標出來。</li>
+          <li><b>重量對不上會提醒</b>總重減空重不等於淨重時，地磅單會標示，等你查原圖。</li>
+          <li><b>漏讀的可以補</b>掃描沒讀到的地磅單，可以手動補建，再連回原本那一頁。</li>
+        </ul>
+      </section>
+      <section class="pricing" id="pricing">
+        <div class="wrap">
+          <h2>車牙畫法不同，計價就不同</h2>
+          <p class="lead">系統看得懂簽單上的施工圖示，依畫法套用貨號和折數。</p>
+        </div>
+        <ul class="joints">
+          <li class="joint joint-full">
+            <div class="joint-art" aria-hidden="true">
+              <span class="bar bar-a"><span class="ribs"></span></span><span class="coupler"></span
+              ><span class="bar bar-b"><span class="ribs"></span></span>
+            </div>
+            <div class="joint-text">
+              <h3>雙車牙</h3>
+              <p>兩端都車牙，用一整組續接器。</p>
+            </div>
+            <strong>100%</strong>
+          </li>
+          <li class="joint joint-half">
+            <div class="joint-art" aria-hidden="true">
+              <span class="bar bar-a"><span class="ribs"></span></span><span class="coupler"></span>
+            </div>
+            <div class="joint-text">
+              <h3>單車牙</h3>
+              <p>只車一端，算半組。</p>
+            </div>
+            <strong>50%</strong>
+          </li>
+          <li class="joint joint-t">
+            <div class="joint-art" aria-hidden="true">
+              <span class="bar bar-a"><span class="ribs"></span></span><span class="t-head"></span>
+            </div>
+            <div class="joint-text">
+              <h3>T 頭</h3>
+              <p>錨錠端頭，用另一組貨號計價。</p>
+            </div>
+            <strong>100%</strong>
+          </li>
+          <li class="joint joint-both">
+            <div class="joint-art" aria-hidden="true">
+              <span class="t-head"></span><span class="bar bar-a"><span class="ribs"></span></span
+              ><span class="coupler"></span>
+            </div>
+            <div class="joint-text">
+              <h3>單車牙加 T 頭</h3>
+              <p>一張圖拆成兩列，各算各的。</p>
+            </div>
+            <strong>50% + 100%</strong>
+          </li>
+        </ul>
+      </section>
+      <section class="freight wrap" id="freight">
+        <div class="freight-copy">
+          <h2>不足 15 噸，補貼自動算</h2>
+          <p class="lead">核對地磅單後，差額會自動成為一列運費補貼，掛在對應的簽單底下。</p>
+          <label for="net">拖拉淨重試算</label
+          ><input id="net" type="range" min="6000" max="18000" step="20" value="12540" />
+        </div>
+        <output class="weigh" for="net"
+          ><span class="weigh-row"><span>地磅單淨重</span><b data-net>12,540 kg</b></span
+          ><span class="weigh-row"><span>補貼噸數</span><b data-tons>2.46 噸</b></span
+          ><span class="weigh-row weigh-sum"><span>補貼金額</span><b data-fee>984 元</b></span
+          ><small>以示範單價每噸 400 元計算</small></output
+        >
+      </section>
+      <section class="ledger" id="ledger">
+        <div class="ledger-copy">
+          <h2>這筆錢哪來的，一點就看到</h2>
+          <p>每一列帳款都能打開當初那張簽單的原圖。客戶打來問，不用再翻資料夾。</p>
+          <p>手動改過的列會鎖定，重新計價也不會被蓋掉。誰改了什麼都有紀錄，刪錯了可以還原。</p>
+          <p>請過款的列標記起來，下個月只看還沒請的。</p>
+        </div>
+        <picture class="shot"
+          ><source
+            media="(max-width: 700px)"
+            srcset="/src/assets/product/ledger-phone.webp"
+            width="860"
+            height="1800" />
+          <img
+            src="/src/assets/product/ledger.webp"
+            width="2720"
+            height="1512"
+            loading="lazy"
+            alt="請款通帳款明細畫面：依單據列出品名、數量、單價、折數與小計，上方顯示含稅總計 39,232"
+        /></picture>
+      </section>
+      <section class="statement wrap" id="statement">
+        <h2>留底聯、客戶聯，一次匯出</h2>
+        <p class="lead">
+          匯出的是 Excel 檔，小計、稅額和總計都是公式。也能匯出公司系統的 18 欄格式。
+        </p>
+        <div class="copies" role="tablist" aria-label="請款單聯別">
+          <button role="tab" id="tab-2" aria-controls="copy-2" aria-selected="true">
+            客戶請款聯</button
+          ><button role="tab" id="tab-1" aria-controls="copy-1" aria-selected="false" tabindex="-1">
+            公司留底聯</button
+          ><button role="tab" id="tab-3" aria-controls="copy-3" aria-selected="false" tabindex="-1">
+            品項彙總
+          </button>
+        </div>
+        <div class="fan">
+          <div
+            class="copy copy-pink"
+            role="tabpanel"
+            tabindex="0"
+            id="copy-1"
+            aria-labelledby="tab-1"
+            data-depth="1"
+          >
+            <img
+              src="/src/assets/product/statement-1.webp"
+              loading="lazy"
+              alt="公司留底聯，多了位置與單據編號欄"
+            />
+          </div>
+          <div
+            class="copy copy-white"
+            role="tabpanel"
+            tabindex="0"
+            id="copy-3"
+            aria-labelledby="tab-3"
+            data-depth="2"
+          >
+            <img
+              src="/src/assets/product/statement-3.webp"
+              loading="lazy"
+              alt="品項彙總，以及換算成 100% 計價的數量表"
+            />
+          </div>
+          <div
+            class="copy copy-yellow"
+            role="tabpanel"
+            tabindex="0"
+            id="copy-2"
+            aria-labelledby="tab-2"
+            data-depth="0"
+          >
+            <img
+              src="/src/assets/product/statement-2.webp"
+              loading="lazy"
+              alt="客戶請款聯，九列品項，含稅總計 39,232"
+            />
+          </div>
+        </div>
+      </section>
+      <section class="faq wrap" id="faq">
+        <h2>常見問題</h2>
+        <div>
+          <details open>
+            <summary>手寫的字，系統讀得準嗎？</summary>
+            <p>
+              印刷字和數量通常讀得到，手寫的單號和日期比較容易錯。所以每張單都要有人核對過才會計價，讀不出來的欄位會留白或標示。
+            </p>
+          </details>
+          <details>
+            <summary>點工、試驗費這些沒有簽單的項目怎麼辦？</summary>
+            <p>可以在帳款明細手動新增一列，和簽單的項目一起匯出到同一份請款單。</p>
+          </details>
+          <details>
+            <summary>單價是誰決定的？</summary>
+            <p>你匯入的合約價格表。每個專案各有一份，單價不明的項目會標成「待確認」。</p>
+          </details>
+          <details>
+            <summary>我們公司原本的系統要換掉嗎？</summary>
+            <p>不用。帳款可以匯出成公司系統請款明細表的版面，照原本的流程往下走。</p>
+          </details>
+          <details>
+            <summary>誰看得到我們的帳？</summary>
+            <p>
+              要有帳號才能登入，由管理者開通、停用或重設密碼。文字辨識在系統主機上完成，不會把簽單送到外部的辨識服務。
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="field closing">
+      <div class="wrap closing-copy">
+        <h2>拿你們上個月的簽單來試</h2>
+        <p>示範時直接用真的單子跑一次，看它讀得對不對、金額合不合。</p>
+        <a class="btn btn-light" href="%VITE_CONTACT_URL%">預約示範</a>
+      </div>
+      <div class="line line-closing" aria-hidden="true">
+        <span class="bar bar-a"><span class="ribs"></span></span><span class="coupler"></span
+        ><span class="bar bar-b"><span class="ribs"></span></span>
+      </div>
+      <div class="wrap foot">
+        <span>請款通</span><span>畫面中的公司、工程與金額皆為示範資料</span>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
