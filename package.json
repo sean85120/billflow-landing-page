@@ -1,0 +1,45 @@
+{
+  "name": "billflow-landing-page",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fonts": "node scripts/subset-fonts.mjs",
+    "predev": "npm run fonts",
+    "dev": "vite",
+    "prebuild": "npm run fonts",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --max-warnings 0 && prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{ts,mjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{html,css,json,md,yml}": "prettier --write"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@expo-google-fonts/iansui": "^0.4.5",
+    "@expo-google-fonts/lxgw-wenkai-tc": "^0.4.3",
+    "@expo-google-fonts/noto-sans-tc": "^0.4.4",
+    "@expo-google-fonts/wdxl-lubrifont-tc": "^0.4.4",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3",
+    "subset-font": "^2.10.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6"
+  }
+}
