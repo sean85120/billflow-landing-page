@@ -143,9 +143,9 @@ function build(stage: HTMLElement): Show {
 
   const intro = gsap.timeline({ paused: true });
   const gap = vertical ? 60 : 170;
-  intro.set(rows, { color: "transparent" }, 0);
-  intro.set(all(stage, ".seal"), { autoAlpha: 0 }, 0);
-  intro.call(paint, [], 0);
+  gsap.set(rows, { color: "transparent" });
+  gsap.set(all(stage, ".seal"), { autoAlpha: 0 });
+  paint();
   bars.forEach((bar, i) => {
     const way = i === 0 ? -1 : 1;
     intro.fromTo(bar, { [axis]: way * gap }, { [axis]: 0, duration: 1.1, ease: "power2.inOut" }, 0);

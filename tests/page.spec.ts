@@ -67,6 +67,20 @@ test("hero survives a resize across layouts", async ({ page }) => {
   await expect(page.locator('[data-total="subtotal"]')).toHaveText("12,840", { timeout: 10_000 });
 });
 
+test("resizing while paused keeps rows and totals in step", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+  const total = page.locator('[data-total="subtotal"]');
+  await expect(total).toHaveText("12,840", { timeout: 10_000 });
+  await page.getByRole("button", { name: "暫停動畫" }).click();
+  await page.setViewportSize({ width: 1200, height: 900 });
+  await expect(total).toHaveText("0");
+  const colors = await page
+    .locator("[data-row] td")
+    .evaluateAll((cells) => [...new Set(cells.map((cell) => getComputedStyle(cell).color))]);
+  expect(colors).toEqual(["rgba(0, 0, 0, 0)"]);
+});
+
 test("reduced motion shows the finished statement with no pause control", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
