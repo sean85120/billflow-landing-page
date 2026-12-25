@@ -15,6 +15,10 @@ npm test        # needs a build and Chromium (npx playwright install chromium)
 
 Set `VITE_CONTACT_URL` in `.env` (a `mailto:` or `https://` booking link). The committed value is a placeholder, and the build warns until it changes. Every 預約示範 button uses it.
 
+## Deploying
+
+Every push to `main` runs the checks in `.github/workflows/ci.yml` and then publishes `dist/` to GitHub Pages at <https://sean85120.github.io/billflow-landing-page/>. This needs Settings > Pages > Source set to "GitHub Actions" once. To deploy again without a change, run the CI workflow by hand from the Actions tab.
+
 ## Where things are
 
 | File                         | What it holds                                                                              |
